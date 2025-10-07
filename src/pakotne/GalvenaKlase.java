@@ -37,6 +37,9 @@ public class GalvenaKlase {
 		}
 		
 		public static void main(String[] args) {
+			
+			JOptionPane.showMessageDialog(null, "Es padodos, es centos izdarīt ko vajag >:(", "Brīdinājums", JOptionPane.ERROR_MESSAGE);
+			
 			int studSk, kritSk;
 			DecimalFormat df = new DecimalFormat("0.#");
 			

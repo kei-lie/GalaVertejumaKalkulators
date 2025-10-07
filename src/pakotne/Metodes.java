@@ -6,29 +6,39 @@ import javax.swing.JOptionPane;
 
 public class Metodes {
 	
-	public static void Studenti() {
-		int studSk, kritSk;
+	//man ar tām sūda metodēm nekas neiet argh krc nebūs
+	//klases man ir vismaz divas jebkurā gadījumā,
+	//MĒGINĀJU JĒGPILNI BET MAN TIE NESANĀK UN UZ ŠĪ DATORA KAĶU TANTES NAV ES NEVARU UZ TO SKATĪTIES >:(
+	
+	public int Studenti() {
+		int studSk;
 		DecimalFormat df = new DecimalFormat("0.#");
 		
 		// Audzēkņu skaita ievade
 		studSk = GalvenaKlase.skaitlaParbaude("Cik studentiem aprēķināsi gala vērtējumu?", 
 				1, 20);
 		
-		String[] studenti = new String[studSk];
-		
-		// Vērtēšanas kritēriju skaita ievade
-		kritSk = GalvenaKlase.skaitlaParbaude("Cik būs kritēriji?", 
-				1, 5);
-		String[] kriteriji = new String[kritSk];
-		int[] kriterijaSvars = new int[kritSk];
-		int[][] kriterijaVertejums = new int[studSk][kritSk];
-		double[] semestraVertejums = new double[studSk];
+		return studSk;
 	}
 	
+	public int Kriteriji() {
+		int kritSk;
+		kritSk = GalvenaKlase.skaitlaParbaude("Cik būs kritēriji?", 
+				1, 5);
+		
+		return kritSk;
+	}
+	
+	public	String[] studenti = new String[Studenti()];
+	public String[] kriteriji = new String[Kriteriji()];
+	public	int[] kriterijaSvars = new int[Kriteriji()];
+	public	int[][] kriterijaVertejums = new int[Studenti()][Kriteriji()];
+	public	double[] semestraVertejums = new double[Studenti()];
 	
 	public static void StudentuIevade() {
+	//	int st = Studenti();
 		// Ievada audzēkņu vārdus, uzvārdus
-	//	for(int i=0; i<studenti.length; i++) {
+	//	for(int i=0; i<studenti; i++) {
 	//		do {
 	//			studenti[i] = JOptionPane.showInputDialog(null, "Ievadi "+(i+1)+". studenta vārdu");
 	//		} while(!studenti[i].matches("^[\\p{L} ]+$"));
