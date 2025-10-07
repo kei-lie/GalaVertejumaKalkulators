@@ -36,6 +36,10 @@ public class GalvenaKlase {
 			
 		}
 		
+		/*
+		Atstāju to kas bija iepriekš izdarīts, jo vēlējos lai kaut kas vismaz strādā,
+		un tad strādāt ar metodēm un censties saprast kā taisīt bet kaut kā nesanāca galīgi šoreiz
+		*/
 		public static void main(String[] args) {
 			
 			JOptionPane.showMessageDialog(null, "Es padodos, es centos izdarīt ko vajag >:(", "Brīdinājums", JOptionPane.ERROR_MESSAGE);
@@ -73,120 +77,35 @@ public class GalvenaKlase {
 			
 			case "Ievadīt studentus":
 				// Ievada audzēkņu vārdus, uzvārdus
-				for(int i=0; i<studenti.length; i++) {
-					do {
-						studenti[i] = JOptionPane.showInputDialog(null, "Ievadi "+(i+1)+". studenta vārdu");
-					} while(!studenti[i].matches("^[\\p{L} ]+$"));
-				}
+				Metodes.StudentuIevade();
 				break;
 				
 			case "Ievadīt kritērijus":
-				//definē kritērijus
-				for(int i=0; i<kriteriji.length; i++) {
-					do {
-						kriteriji[i] = JOptionPane.showInputDialog(null, "Ievadi "+(i+1)+". kritēriju");
-					} while(!kriteriji[i].matches("^[\\p{L} ]+$"));
-				}
+				Metodes.KriterijuIevade();
 				break;
 				
 			case "Ievadīt kritēriju svaru":
-				int maxSvars = 100, sk = 1;
-				double atlSvars;
-				for(int i=0; i<kriteriji.length; i++) {
-					
-					// Norāda katra kritērija svaru
-					do {
-						kriterijaSvars[i] = skaitlaParbaude("Kāds ir "+kriteriji[i]+" kritērija svars? Pieejams: "+maxSvars, 
-								5, 90);
-						
-						
-						/* Minimālā KATRA ATLIKUŠĀ kritērija svars ir 5
-						 * kopējai svaru vērtībai ir jābūt 100 (ne mazāk, ne vairāk)
-						*/
-						atlSvars = (maxSvars - kriterijaSvars[i]) / (double)(kriteriji.length - sk);
-					} while(kriterijaSvars[i]>maxSvars || kriterijaSvars[i]<5 || 
-						  (i != kriteriji.length-1 && kriterijaSvars[i] == maxSvars) ||
-						  (i == kriteriji.length-1 && (maxSvars - kriterijaSvars[i])  > 0) 
-						  || atlSvars < 5);
-					maxSvars -= kriterijaSvars[i];
-					sk++;
-				}
+				Metodes.KrSvars();
 				break;
 				
 			case "Ievadīt vērtējumu":
-				// Norāda vērtējumu kādu ieguvis katrs audzēknis par katru kritēriju
-				for(int i=0; i<kriterijaVertejums.length; i++) {
-					for(int j=0; j<kriterijaVertejums[i].length; j++) {
-						do {
-							kriterijaVertejums[i][j] = skaitlaParbaude("Kāds ir "+studenti[i]+" vērtējums par "+kriteriji[i]+"?", 
-									1, 10);
-						}while(kriterijaVertejums[i][j]<0 || kriterijaVertejums[i][j]>10);
-					}
-				}
+				Metodes.VertejumaIevade();
 				break;
 				
 			case "Labot kritērijus":
-				for(int i=0; i<kriteriji.length; i++) {
-					do {
-						kriteriji[i] = JOptionPane.showInputDialog(null, "Jaunais "+kriteriji[i]+ " nosaukums");
-					} while(!kriteriji[i].matches("^[\\p{L} ]+$"));
-				}
+				Metodes.Labot();
 				break;
 				
 			case "Labot kritērija svaru":
-				int max = 100, skaits = 1;
-				for(int i=0; i<kriteriji.length; i++) {
-					
-					// Norāda katra kritērija svaru
-					do {
-						kriterijaSvars[i] = skaitlaParbaude("Kāds ir "+kriteriji[i]+" kritērija jaunais svars? Pieejams: "+max, 
-								5, 90);
-						
-						
-						/* Minimālā KATRA ATLIKUŠĀ kritērija svars ir 5
-						 * kopējai svaru vērtībai ir jābūt 100 (ne mazāk, ne vairāk)
-						*/
-						atlSvars = (max - kriterijaSvars[i]) / (double)(kriteriji.length - skaits);
-					} while(kriterijaSvars[i]>max || kriterijaSvars[i]<5 || 
-						  (i != kriteriji.length-1 && kriterijaSvars[i] == max) ||
-						  (i == kriteriji.length-1 && (max - kriterijaSvars[i])  > 0) 
-						  || atlSvars < 5);
-					max -= kriterijaSvars[i];
-					skaits++;
-				}
+				Metodes.LabotSvaru();
 				break;
 				
 			case "Labot iegūto vērtējumu":
-				for(int i=0; i<kriterijaVertejums.length; i++) {
-					for(int j=0; j<kriterijaVertejums[i].length; j++) {
-						do {
-							kriterijaVertejums[i][j] = skaitlaParbaude("Kāds ir "+studenti[i]+" izlabotais vērtējums par "+kriteriji[i]+"?", 
-									1, 10);
-						}while(kriterijaVertejums[i][j]<0 || kriterijaVertejums[i][j]>10);
-					}
-				}
+				Metodes.LabotVertejumu();
 				break;
 				
 			case "Aprēķināt gala vērtējumu":
-				// Gala vērtējuma aprēķināšana
-				double rezultats;
-				for(int i=0; i<studenti.length; i++) {
-					rezultats=0;
-					for(int j=0; j<kriteriji.length; j++) {
-						rezultats += ((double) kriterijaSvars[j]/100)*kriterijaVertejums[i][j];
-					}
-					semestraVertejums[i] = rezultats;
-				}
-				// Gala vērtējumu izvadīšana
-				for(int i=0; i<studenti.length; i++) {	
-					for(int j=0; j<kriteriji.length; j++) {
-						JOptionPane.showMessageDialog(null, "Studenta "+studenti[i]+" vērtējums par kritēriju "+kriteriji[j]+
-								" ir "+kriterijaVertejums[i][j]+
-								", kura svars ir "+kriterijaSvars[j], "Informācija", JOptionPane.INFORMATION_MESSAGE);
-					}
-					JOptionPane.showMessageDialog(null, "Semestra vērtējums ir "+df.format(semestraVertejums[i])+" balles\n", 
-							"Informācija", JOptionPane.INFORMATION_MESSAGE);
-				}
+				
 				break;
 				
 			case "Saglabāt rezultātu failā":
